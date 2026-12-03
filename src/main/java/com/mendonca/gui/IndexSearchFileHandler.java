@@ -97,7 +97,8 @@ private void rebuildIndex(){
     for (String file : filesNamesList) {
 
         Runnable rebuildOperation = () -> {
-            Index index = this.indexHandler.createIndex(file);
+            IndexHandler indexHandlerRebuild = new IndexHandler(this.guiElements);
+            Index index = indexHandlerRebuild.createIndex(file);
             this.fileHandler.saveIndexFile(index);
         };
 

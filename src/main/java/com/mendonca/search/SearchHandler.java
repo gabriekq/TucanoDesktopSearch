@@ -122,18 +122,16 @@ public class SearchHandler {
 
     }
 
-    public void clickOpenExplorerEvent(MouseEvent mouseEvent){
+    private void clickOpenExplorerEvent(MouseEvent mouseEvent){
 
-       if(!this.threadsCommandPowerShell.isEmpty()){
-           ThreadUtils.stopThreadsList(this.threadsCommandPowerShell);
-       }
+        ThreadUtils.stopThreadsList(this.threadsCommandPowerShell);
 
        Runnable openExplorerRunnable = () ->{
             Button  button = (Button) mouseEvent.getSource();
             int idButton = Integer.parseInt(button.getId());
             FoundItem foundItem = this.tableView.getItems().get(idButton);
             String directory = foundItem.getFoundDirectory();
-            command.openExplorer(directory);
+           command.runCommand("openFolder",directory);
         };
 
         Thread openExplorerThread  =ThreadUtils.createThread("openExplorerThread",openExplorerRunnable);
@@ -142,15 +140,31 @@ public class SearchHandler {
 
     }
 
+    private void clickRunFileEvent(MouseEvent mouseEvent){
+
+        ThreadUtils.stopThreadsList(this.threadsCommandPowerShell);
+
+        Runnable runFileRunnable = () ->{
+            Button buttonRunFile = (Button) mouseEvent.getSource();
+            int idButtonRunFile = Integer.parseInt(buttonRunFile.getId());
+            FoundItem foundItem = this.tableView.getItems().get(idButtonRunFile);
+            String fullFilePathRun = foundItem.getFoundDirectory()+"\\"+foundItem.getFoundFile();
+            command.runCommand("openFile",fullFilePathRun);
+        };
+        Thread runFileThread  =ThreadUtils.createThread("runFileThread",runFileRunnable);
+        this.threadsCommandPowerShell.add(runFileThread);
+        ThreadUtils.startThreadsList(this.threadsCommandPowerShell);
+    }
+
     private void addFoundItems(FoundItem foundItem){
 
-        Button button = new Button();
-        EventHandler<MouseEvent> clickOpenExplorerEvent = this::clickOpenExplorerEvent;
-        button.setOnMouseClicked(clickOpenExplorerEvent);
-        button.setText("Folder");
         String currentId= String.valueOf(foundItems.size())  ;
-        button.setId(currentId);
-        foundItem.setButtonExplorer(button);
+
+        Button buttonFolder = createButtonColum("Folder",currentId,this::clickOpenExplorerEvent);
+        Button buttonRun = createButtonColum("Run",currentId,this::clickRunFileEvent);
+
+        foundItem.setButtonExplorer(buttonFolder);
+        foundItem.setButtonRun(buttonRun);
 
         this.foundItems.add(foundItem);
 
@@ -175,4 +189,15 @@ public class SearchHandler {
     public void stopSubThreads() {
         ThreadUtils.stopThreadsList(this.threadsListSearch);
     }
+
+    private Button createButtonColum(String buttonName,String buttonId,EventHandler<MouseEvent> mouseEvent){
+      Button button = new Button();
+
+      button.setOnMouseClicked(mouseEvent);
+      button.setId(buttonId);
+      button.setText(buttonName);
+      button.setStyle(Constants.TEXT_BOLD);
+        return button;
+    }
+
 }

@@ -41,7 +41,9 @@ In order to use the Application to search a file the user must ender.
  - The Folder Path
  - File Name
 <br>
-At the button called 'Folder' the user can open the folder that contains the file found doing the search
+At the button called 'Folder' the user can open the folder that contains the file found doing the search.
+ <br>
+There is also the button called Run that allows to run the file found.
 
 ![Alt text](docs/tucanoDesktop-1.jpg?raw=true "Application Search Feature")
 

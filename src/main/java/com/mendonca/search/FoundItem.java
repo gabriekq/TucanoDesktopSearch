@@ -9,6 +9,8 @@ public class FoundItem {
 
     private Button buttonExplorer;
 
+    private Button buttonRun;
+
     public FoundItem(String foundDirectory, String foundFile) {
         this.foundFile = foundFile;
         this.foundDirectory = foundDirectory;
@@ -36,5 +38,13 @@ public class FoundItem {
 
     public void setButtonExplorer(Button buttonExplorer) {
         this.buttonExplorer = buttonExplorer;
+    }
+
+    public Button getButtonRun() {
+        return buttonRun;
+    }
+
+    public void setButtonRun(Button buttonRun) {
+        this.buttonRun = buttonRun;
     }
 }

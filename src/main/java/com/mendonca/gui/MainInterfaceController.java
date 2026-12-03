@@ -60,6 +60,9 @@ public class MainInterfaceController implements ControllerInitializableGUI {
     @FXML
     public TableColumn<FoundItem,Button> buttonExplorerCol;
 
+    @FXML
+    public TableColumn<FoundItem,Button> buttonRunCol;
+
     public MainInterfaceController() {
      this.guiElements   = new TreeMap<>();
 
@@ -79,6 +82,7 @@ public class MainInterfaceController implements ControllerInitializableGUI {
         this.directoryCol.setCellValueFactory(new PropertyValueFactory<>("foundDirectory"));
         this.foundFileCol.setCellValueFactory(new PropertyValueFactory<>("foundFile"));
         this.buttonExplorerCol.setCellValueFactory(new PropertyValueFactory<>("buttonExplorer"));
+        this.buttonRunCol.setCellValueFactory(new PropertyValueFactory<>("buttonRun"));
 
         this.guiElements.put("tableView",tableView);
 
