@@ -25,4 +25,6 @@ public class Constants {
 
     public static String EXCLUDED_FOLDER_NAME_BEGIN ="$";
 
+    public static String TEXT_BOLD = "-fx-font-weight: bold";
+
 }

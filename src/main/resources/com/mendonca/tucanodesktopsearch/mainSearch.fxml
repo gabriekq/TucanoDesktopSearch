@@ -11,16 +11,20 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="borderPaneId" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="770.0" prefWidth="1272.0" style="-fx-background-color: #6495ED;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mendonca.gui.MainInterfaceController">
+<BorderPane fx:id="borderPaneId" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="770.0" prefWidth="1472.0" style="-fx-background-color: #6495ED;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mendonca.gui.MainInterfaceController">
    <left>
-      <AnchorPane prefHeight="770.0" prefWidth="372.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="770.0" prefWidth="355.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="buttonExecute" layoutX="20.0" layoutY="599.0" mnemonicParsing="false" onAction="#executeTask" prefHeight="36.0" prefWidth="111.0" text="Execute" />
+            <Button fx:id="buttonExecute" layoutX="12.0" layoutY="697.0" mnemonicParsing="false" onAction="#executeTask" prefHeight="22.0" prefWidth="85.0" text="Execute" >
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
             <TextField fx:id="folderField" layoutX="13.0" layoutY="37.0" prefHeight="25.0" prefWidth="335.0" />
             <TextField fx:id="fileNameField" layoutX="14.0" layoutY="91.0" prefHeight="25.0" prefWidth="335.0" />
             <Label layoutX="20.0" layoutY="14.0" text="Folder Path" />
             <Label layoutX="20.0" layoutY="74.0" text="File Name" />
-            <Label fx:id="statusLabel" layoutX="6.0" layoutY="645.0" prefHeight="17.0" prefWidth="337.0" text="Status:" />
+            <Label fx:id="statusLabel" layoutX="6.0" layoutY="736.0" prefHeight="17.0" prefWidth="337.0" text="Status:" />
             <Group fx:id="groupRadio" layoutX="12.0" layoutY="158.0">
                <children>
                   <RadioButton fx:id="radioCreateIndex" layoutX="7.0" layoutY="-24.0" mnemonicParsing="false" onAction="#radioSelected" prefHeight="33.0" prefWidth="117.0" text="Create Index" />
@@ -29,7 +33,11 @@
 
                </children>
             </Group>
-            <Button fx:id="buttonStop" layoutX="166.0" layoutY="599.0" mnemonicParsing="false" onAction="#stopTask" prefHeight="36.0" prefWidth="111.0" text="Stop" />
+            <Button fx:id="buttonStop" layoutX="100.0" layoutY="697.0" mnemonicParsing="false" onAction="#stopTask" prefHeight="22.0" prefWidth="85.0" text="Stop" >
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
             <Button fx:id="buttonFolderSelector" layoutX="19.0" layoutY="182.0" mnemonicParsing="false" onAction="#openFolderSelectorMenu" text="Select Folder">
                <font>
                   <Font name="System Bold" size="12.0" />
@@ -38,17 +46,18 @@
          </children>
       </AnchorPane>
    </left>
-   <right>
-      <AnchorPane prefHeight="770.0" prefWidth="914.0" BorderPane.alignment="CENTER">
+   <center>
+      <AnchorPane prefHeight="773.0" prefWidth="1141.0" BorderPane.alignment="CENTER">
          <children>
-            <TableView fx:id="tableView" layoutX="-1.0" layoutY="4.0" prefHeight="759.0" prefWidth="887.0">
+            <TableView fx:id="tableView" layoutX="14.0" layoutY="7.0" prefHeight="759.0" prefWidth="1079.0">
                <columns>
-                  <TableColumn fx:id="directoryCol" prefWidth="390.0" text="Directory" />
-                  <TableColumn fx:id="foundFileCol" prefWidth="415.0" text="File" />
-                  <TableColumn fx:id="buttonExplorerCol" prefWidth="70.0" text="Explorer" />
+                  <TableColumn fx:id="directoryCol" prefWidth="566.0" text="Directory" />
+                  <TableColumn fx:id="foundFileCol" prefWidth="347.0" text="File" />
+                  <TableColumn fx:id="buttonExplorerCol" prefWidth="77.0" text="Explorer" />
+                  <TableColumn fx:id="buttonRunCol" prefWidth="51.0" text="Run" />
                </columns>
             </TableView>
          </children>
       </AnchorPane>
-   </right>
+   </center>
 </BorderPane>
