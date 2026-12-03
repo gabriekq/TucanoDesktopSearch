@@ -23,7 +23,7 @@ public class IndexHandler {
 
 
     public IndexHandler(TreeMap<String, ? super Parent> guiElements) {
-        indexAllSubFolders = new HashMap<>();
+        this.indexAllSubFolders = new HashMap<>();
         this.folderField = GuiUtils.parseMapValues("folderField",guiElements);
         this.statusLabel = GuiUtils.parseMapValues("statusLabel",guiElements);
     }

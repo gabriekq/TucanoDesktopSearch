@@ -4,6 +4,7 @@
 - Include one more button called **Run** on the search results that allows the user to run the found file.
 - New parameter that allows the app to store the files use a specific path inform by the use.
 - Resize the buttons **execute**, **stop** and make the table wider to accommodate the results better.
+- Fix issue when search is perform after a rebuild option has been trigger.
 
 #### [1.2.0] - 2026-05-10
 - Creation of the button Called **Folder** that opens the path in the file explorer on Windows.
