@@ -8,8 +8,13 @@ import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.control.*;
+
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
@@ -89,7 +94,8 @@ public class MainInterfaceController implements ControllerInitializableGUI {
         LinkedList<RadioButton> radios = GuiUtils.parseMapValues("groupRadio",guiElements);
         radios.get(0).setSelected(true);
 
-        this.indexSearchFileHandler = new IndexSearchFileHandler(this.guiElements);
+        this.indexSearchFileHandler = new IndexSearchFileHandler();
+        this.indexSearchFileHandler.setGuiElements(this.guiElements);
 
     }
 

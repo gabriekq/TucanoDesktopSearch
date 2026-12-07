@@ -40,10 +40,8 @@ public class SearchHandler {
 
     private CommandPowerShell command;
 
-    public SearchHandler(TreeMap<String, ? super Parent> guiElements) {
-      this.tableView = GuiUtils.parseMapValues("tableView",guiElements);
-      this.fileNameField = GuiUtils.parseMapValues("fileNameField",guiElements);
-      this.statusLabel=GuiUtils.parseMapValues("statusLabel",guiElements);
+    public SearchHandler() {
+
       this.foundItems=new LinkedBlockingQueue<>();
       this.threadsListSearch = new LinkedList<>();
       this.command = new CommandPowerShell();
@@ -198,6 +196,12 @@ public class SearchHandler {
       button.setText(buttonName);
       button.setStyle(Constants.TEXT_BOLD);
         return button;
+    }
+
+    public void setGuiElements(TreeMap<String, ? super Parent> guiElements){
+        this.tableView = GuiUtils.parseMapValues("tableView",guiElements);
+        this.fileNameField = GuiUtils.parseMapValues("fileNameField",guiElements);
+        this.statusLabel=GuiUtils.parseMapValues("statusLabel",guiElements);
     }
 
 }
