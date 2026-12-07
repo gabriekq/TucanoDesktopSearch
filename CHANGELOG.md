@@ -1,4 +1,8 @@
 
+### Fixed
+#### [1.2.1] - 2026-12-07
+- Move the GUI variables away from the construction method at IndexHandler, FileHandler and SearchHandler.
+
 ### Added
 #### [1.2.1] - 2026-12-03
 - Include one more button called **Run** on the search results that allows the user to run the found file.
