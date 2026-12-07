@@ -38,12 +38,8 @@ public class FileHandler {
 
 
 
-    public FileHandler(TreeMap<String, ? super Parent> guiElements) {
-
-        this.statusLabel = GuiUtils.parseMapValues("statusLabel",guiElements);
-        this.folderField = GuiUtils.parseMapValues("folderField",guiElements);
+    public FileHandler() {
         this.initializeFilesNamesSaved();
-
     }
 
     private void initializeFilesNamesSaved() {
@@ -249,5 +245,10 @@ public class FileHandler {
 
     private void setIndex(Index index) {
         this.index = index;
+    }
+
+    public void setGuiElements(TreeMap<String, ? super Parent> guiElements){
+        this.statusLabel = GuiUtils.parseMapValues("statusLabel",guiElements);
+        this.folderField = GuiUtils.parseMapValues("folderField",guiElements);
     }
 }

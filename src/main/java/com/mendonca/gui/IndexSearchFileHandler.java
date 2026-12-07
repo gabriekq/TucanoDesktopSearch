@@ -38,13 +38,10 @@ private LinkedList<Thread> threadsList;
 
 private Thread thread;
 
-    public IndexSearchFileHandler(TreeMap<String, ? super Parent> guiElements) {
-        this.indexHandler = new IndexHandler(guiElements);
-        this.fileHandler = new FileHandler(guiElements);
-        this.searchHandler = new SearchHandler(guiElements);
-        this.radioButtons = GuiUtils.parseMapValues("groupRadio",guiElements);
-        this.statusLabel= GuiUtils.parseMapValues("statusLabel",guiElements);
-        this.guiElements=guiElements;
+    public IndexSearchFileHandler() {
+        this.indexHandler = new IndexHandler();
+        this.fileHandler = new FileHandler();
+        this.searchHandler = new SearchHandler();
         this.threadsList= new LinkedList<>();
     }
 
@@ -97,7 +94,8 @@ private void rebuildIndex(){
     for (String file : filesNamesList) {
 
         Runnable rebuildOperation = () -> {
-            IndexHandler indexHandlerRebuild = new IndexHandler(this.guiElements);
+            IndexHandler indexHandlerRebuild = new IndexHandler();
+            indexHandlerRebuild.setGuiElements(this.guiElements);
             Index index = indexHandlerRebuild.createIndex(file);
             this.fileHandler.saveIndexFile(index);
         };
@@ -137,4 +135,16 @@ private void createIndexOperations(){
     blockStopButton(this.guiElements);
 }
 
+    public TreeMap<String, ? super Parent> getGuiElements() {
+        return guiElements;
+    }
+
+    public void setGuiElements(TreeMap<String, ? super Parent> guiElements) {
+        this.guiElements = guiElements;
+        this.indexHandler.setGuiElements(this.guiElements);
+        this.fileHandler.setGuiElements(this.guiElements);
+        this.searchHandler.setGuiElements(this.guiElements);
+        this.radioButtons = GuiUtils.parseMapValues("groupRadio",guiElements);
+        this.statusLabel= GuiUtils.parseMapValues("statusLabel",guiElements);
+    }
 }

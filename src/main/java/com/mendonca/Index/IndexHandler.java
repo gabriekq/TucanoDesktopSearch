@@ -22,10 +22,8 @@ public class IndexHandler {
     private Label statusLabel;
 
 
-    public IndexHandler(TreeMap<String, ? super Parent> guiElements) {
+    public IndexHandler() {
         this.indexAllSubFolders = new HashMap<>();
-        this.folderField = GuiUtils.parseMapValues("folderField",guiElements);
-        this.statusLabel = GuiUtils.parseMapValues("statusLabel",guiElements);
     }
 
     private void addFolderMap(File file){
@@ -111,5 +109,9 @@ private void retrieveAllSubDirectories(String rootDirectory) {
         keysSubPaths.clear();
     }
 
+    public void setGuiElements(TreeMap<String, ? super Parent> guiElements){
+        this.folderField = GuiUtils.parseMapValues("folderField",guiElements);
+        this.statusLabel = GuiUtils.parseMapValues("statusLabel",guiElements);
+    }
 
 }
