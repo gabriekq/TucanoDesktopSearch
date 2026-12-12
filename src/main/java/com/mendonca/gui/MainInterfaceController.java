@@ -1,7 +1,7 @@
 package com.mendonca.gui;
 
+import com.mendonca.search.FoundItemSearch;
 import com.mendonca.tucanodesktopsearch.ControllerInitializableGUI;
-import com.mendonca.search.FoundItem;
 import com.mendonca.utils.GuiUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,18 +55,18 @@ public class MainInterfaceController implements ControllerInitializableGUI {
     private TextField folderField;
 
     @FXML
-    private TableView<FoundItem>  tableView;
+    private TableView<FoundItemSearch>  tableView;
 
     @FXML
-    public TableColumn<FoundItem,String> directoryCol;
+    public TableColumn<FoundItemSearch,String> directoryCol;
     @FXML
-    public TableColumn<FoundItem,String> foundFileCol;
+    public TableColumn<FoundItemSearch,String> foundFileCol;
 
     @FXML
-    public TableColumn<FoundItem,Button> buttonExplorerCol;
+    public TableColumn<FoundItemSearch,Button> buttonExplorerCol;
 
     @FXML
-    public TableColumn<FoundItem,Button> buttonRunCol;
+    public TableColumn<FoundItemSearch,Button> buttonRunCol;
 
     public MainInterfaceController() {
      this.guiElements   = new TreeMap<>();

@@ -26,13 +26,13 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class SearchHandler {
 
-    private TableView<FoundItem> tableView;
+    private TableView<FoundItemSearch> tableView;
 
     private TextField fileNameField;
 
     private Label statusLabel;
 
-    private LinkedBlockingQueue<FoundItem> foundItems;
+    private LinkedBlockingQueue<FoundItemSearch> foundItems;
 
     private LinkedList<Thread> threadsListSearch;
 
@@ -112,7 +112,7 @@ public class SearchHandler {
                 if (file.isFile()) {
                     String fileName = file.getName().toLowerCase();
                     if (fileName.contains(fileToSearch)) {
-                        FoundItem  foundItem= new FoundItem(directory,fileName);
+                        FoundItemSearch  foundItem= new FoundItemSearch(directory,fileName);
                         this.addFoundItems(foundItem);
                     }
                 }
@@ -127,7 +127,7 @@ public class SearchHandler {
        Runnable openExplorerRunnable = () ->{
             Button  button = (Button) mouseEvent.getSource();
             int idButton = Integer.parseInt(button.getId());
-            FoundItem foundItem = this.tableView.getItems().get(idButton);
+           FoundItemSearch foundItem = this.tableView.getItems().get(idButton);
             String directory = foundItem.getFoundDirectory();
            command.runCommand("openFolder",directory);
         };
@@ -145,7 +145,7 @@ public class SearchHandler {
         Runnable runFileRunnable = () ->{
             Button buttonRunFile = (Button) mouseEvent.getSource();
             int idButtonRunFile = Integer.parseInt(buttonRunFile.getId());
-            FoundItem foundItem = this.tableView.getItems().get(idButtonRunFile);
+            FoundItemSearch foundItem = this.tableView.getItems().get(idButtonRunFile);
             String fullFilePathRun = foundItem.getFoundDirectory()+"\\"+foundItem.getFoundFile();
             command.runCommand("openFile",fullFilePathRun);
         };
@@ -154,10 +154,9 @@ public class SearchHandler {
         ThreadUtils.startThreadsList(this.threadsCommandPowerShell);
     }
 
-    private void addFoundItems(FoundItem foundItem){
+    private synchronized void addFoundItems(FoundItemSearch foundItem){
 
-        String currentId= String.valueOf(foundItems.size())  ;
-
+        String currentId = String.valueOf(foundItems.size());
         Button buttonFolder = createButtonColum("Folder",currentId,this::clickOpenExplorerEvent);
         Button buttonRun = createButtonColum("Run",currentId,this::clickRunFileEvent);
 

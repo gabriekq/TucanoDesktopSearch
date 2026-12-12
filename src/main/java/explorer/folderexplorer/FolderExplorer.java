@@ -1,6 +1,7 @@
 package explorer.folderexplorer;
 
-import com.mendonca.search.FoundItem;
+
+import com.mendonca.search.FoundItemExplorer;
 import com.mendonca.utils.Constants;
 import com.mendonca.utils.GuiUtils;
 
@@ -61,8 +62,8 @@ public class FolderExplorer {
 
     public void loadTableView(String path,String tableViewKey){
 
-        LinkedList<FoundItem> foldersList = new LinkedList<>();
-        TableView<FoundItem> tableView = GuiUtils.parseMapValues(tableViewKey,this.guiElementsFolderExplorer);
+        LinkedList<FoundItemExplorer> foldersList = new LinkedList<>();
+        TableView<FoundItemExplorer> tableView = GuiUtils.parseMapValues(tableViewKey,this.guiElementsFolderExplorer);
         File  file =  new File(path);
 
         if(file.listFiles()!=null){
@@ -72,10 +73,10 @@ public class FolderExplorer {
                 if(isFolderValid(files[index])){
                     String folderName = files[index].getName();
                     String folderFullPath = files[index].getAbsolutePath();
-                    FoundItem rowValue = new FoundItem(folderFullPath,folderName);
+                    FoundItemExplorer rowValue = new FoundItemExplorer(folderFullPath,folderName);
                     foldersList.add(rowValue);
                     tableView.setRowFactory(tableViewFac -> {
-                        TableRow<FoundItem> row = new TableRow<FoundItem>();
+                        TableRow<FoundItemExplorer> row = new TableRow<FoundItemExplorer>();
                         EventHandler<MouseEvent>  tableView1RowClicked = (EventHandler<MouseEvent>) this.guiEvents.get(tableViewKey);
                         row.setOnMouseClicked(tableView1RowClicked);
                         return row;
@@ -106,9 +107,9 @@ public class FolderExplorer {
     }
 
     public void clearTable(String tableViewKey){
-        TableView<FoundItem> tableView = GuiUtils.parseMapValues(tableViewKey,this.guiElementsFolderExplorer);
+        TableView<FoundItemExplorer> tableView = GuiUtils.parseMapValues(tableViewKey,this.guiElementsFolderExplorer);
 
-            LinkedList<FoundItem> foldersList = new LinkedList<>();
+            LinkedList<FoundItemExplorer> foldersList = new LinkedList<>();
             Platform.runLater(()->{
                 tableView.setItems(FXCollections.observableArrayList(foldersList));
             });
